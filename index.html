@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="LOSL-C est actuellement en maintenance planifiée. Une expérience digitale plus rapide et plus fluide arrive très bientôt.">
+  <meta name="keywords" content="LOSL-C, maintenance, système">
+  <meta name="author" content="LOSL-C">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#030305">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Maintenance en Cours | LOSL-C">
+  <meta property="og:description"
+    content="LOSL-C est actuellement en maintenance planifiée. Une expérience digitale plus rapide et plus fluide arrive très bientôt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loslc.tech">
+  <meta property="og:image" content="https://loslc.tech/og-image.png">
+  <meta property="og:image:alt" content="LOSL-C Logo">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maintenance en Cours | LOSL-C">
+  <meta name="twitter:description"
+    content="LOSL-C est actuellement en maintenance planifiée. Une expérience digitale plus rapide et plus fluide arrive très bientôt.">
+  <meta name="twitter:image" content="https://loslc.tech/og-image.png">
+
+  <!-- Additional Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LOSL-C">
+  <meta name="format-detection" content="telephone=no">
+
+  <title>Maintenance en Cours | LOSL-C</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #030305;
+      /* Noir très profond, pas 100% noir */
+      color: #E2E8F0;
+      overflow: hidden;
+      /* Empêche le scroll pendant l'animation */
+    }
+
+    h1,
+    h2,
+    .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Subtil grain en background pour la texture */
+    .noise-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .gradient-glow {
+      background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, rgba(3, 3, 5, 0) 70%);
+    }
+
+    /* Styles pour les éléments géométriques */
+    .geo-shape {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .blur-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      z-index: 0;
+    }
+  </style>
+</head>
+
+<body
+  class="h-screen w-full flex flex-col justify-center items-center relative selection:bg-blue-500 selection:text-white">
+
+  <!-- Texture de fond -->
+  <div class="noise-bg"></div>
+
+  <!-- Éléments d'arrière-plan animés (GSAP) -->
+  <div
+    class="blur-orb bg-blue-900/30 w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 top-0 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
+    id="orb1">
+  </div>
+  <div
+    class="blur-orb bg-slate-800/20 w-56 sm:w-80 md:w-[30rem] h-56 sm:h-80 md:h-[30rem] bottom-0 right-1/4 transform translate-x-1/2 translate-y-1/2"
+    id="orb2"></div>
+
+  <!-- Éléments géométriques centraux (GSAP) -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+    <div
+      class="geo-shape w-48 sm:w-80 md:w-[450px] lg:w-[600px] h-48 sm:h-80 md:h-[450px] lg:h-[600px] border-blue-500/10"
+      id="ring1"></div>
+    <div
+      class="geo-shape w-40 sm:w-64 md:w-[350px] lg:w-[450px] h-40 sm:h-64 md:h-[350px] lg:h-[450px] border-slate-500/10"
+      id="ring2"></div>
+    <div
+      class="geo-shape w-32 sm:w-48 md:w-64 lg:w-[300px] h-32 sm:h-48 md:h-64 lg:h-[300px] border-blue-400/20 dashed-border"
+      id="ring3"></div>
+  </div>
+
+  <!-- Contenu Principal -->
+  <main class="relative z-10 flex flex-col items-center text-center px-4 sm:px-6 py-8 max-w-4xl mx-auto">
+
+    <!-- Logo Placeholder -->
+    <div class="mb-6 sm:mb-8 md:mb-12 opacity-0" id="logo-container">
+      <img src="logo.png" alt="LOSL-C Logo" class="h-24 sm:h-28 md:h-[150px]">
+    </div>
+
+    <!-- Indicateur de statut -->
+    <div class="flex items-center space-x-3 mb-6 sm:mb-8 opacity-0" id="status-badge">
+      <div class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+      </div>
+      <span class="text-xs uppercase tracking-[0.2em] text-slate-400 font-medium">Mise à jour système</span>
+    </div>
+
+    <!-- Titre Principal -->
+    <h1
+      class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading leading-tight tracking-tight mb-4 sm:mb-6 opacity-0"
+      id="main-title">
+      <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400">
+        Redéfinition de
+      </span>
+      <span class="block text-white">
+        l'excellence.
+      </span>
+    </h1>
+
+    <!-- Description -->
+    <p class="text-base sm:text-lg text-slate-400 max-w-xl mx-auto mb-6 sm:mb-10 leading-relaxed font-light opacity-0 px-4"
+      id="subtitle">
+      Nous effectuons actuellement une maintenance planifiée pour améliorer nos infrastructures. Une expérience digitale
+      plus rapide et plus fluide arrive très bientôt.
+    </p>
+
+    <!-- Barre de progression stylisée -->
+    <div class="w-full max-w-xs h-[2px] bg-slate-800 rounded-full overflow-hidden mb-8 sm:mb-12 opacity-0"
+      id="progress-container">
+      <div class="h-full bg-gradient-to-r from-blue-500 to-purple-500 w-0" id="progress-bar"></div>
+    </div>
+
+    <!-- Footer / Contact -->
+    <div class="opacity-0" id="footer-contact">
+      <a href="mailto:loslcommunity@gmail.com"
+        class="group relative inline-flex items-center justify-center px-6 sm:px-8 py-2 sm:py-3 overflow-hidden font-medium text-sm sm:text-base text-white transition duration-300 ease-out border border-slate-700 rounded-full shadow-md">
+        <span
+          class="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-blue-600 group-hover:translate-x-0 ease">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </span>
+        <span
+          class="absolute flex items-center justify-center w-full h-full text-white transition-all duration-300 transform group-hover:translate-x-full ease">Contactez-nous</span>
+        <span class="relative invisible">Contactez-nous</span>
+      </a>
+      <p class="mt-6 sm:mt-8 text-xs text-slate-600 uppercase tracking-widest">© 2026 LOSL-C</p>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Configuration GSAP
+      gsap.config({ nullTargetWarn: false });
+
+      // 1. Animation des anneaux en arrière-plan (Boucle infinie)
+      gsap.to("#ring1", {
+        rotation: 360,
+        duration: 40,
+        repeat: -1,
+        ease: "none",
+        transformOrigin: "center center"
+      });
+
+      gsap.to("#ring2", {
+        rotation: -360,
+        duration: 25,
+        repeat: -1,
+        ease: "none",
+        transformOrigin: "center center"
+      });
+
+      // Effet de respiration sur le 3ème anneau
+      gsap.to("#ring3", {
+        scale: 1.1,
+        opacity: 0.5,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+
+      // 2. Animation des orbes de couleur (Mouvement fluide et aléatoire)
+      gsap.to("#orb1", {
+        x: "random(-50, 50)",
+        y: "random(-50, 50)",
+        scale: "random(0.8, 1.2)",
+        duration: 8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+
+      gsap.to("#orb2", {
+        x: "random(-30, 30)",
+        y: "random(-30, 30)",
+        duration: 10,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+
+      // 3. Timeline d'apparition du contenu (Intro)
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.to("#logo-container", {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        y: 20 // Part de 20px plus bas
+      }, "+=0.2")
+
+        .to("#status-badge", {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          y: 20
+        }, "-=0.5")
+
+        .to("#main-title", {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          y: 30,
+          skewY: 0
+        }, "-=0.4")
+
+        .to("#subtitle", {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          y: 20
+        }, "-=0.6")
+
+        .to("#progress-container", {
+          opacity: 1,
+          duration: 0.8
+        }, "-=0.4")
+
+        .to("#progress-bar", {
+          width: "75%", // Simulation de progression
+          duration: 2,
+          ease: "power2.inOut"
+        }, "-=0.2")
+
+        .to("#footer-contact", {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          y: 20
+        }, "-=1.5");
+    });
+  </script>
+</body>
+
+</html>
